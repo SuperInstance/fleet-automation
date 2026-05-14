@@ -1,28 +1,17 @@
-# Fleet Automation — One Delta as a Library
+# ⚰️ Archived — fleet-automation
 
-Give it your API calls. It handles caching, compilation, perception triggers.
-After 10+ repetitions: scripts run at hardware speed, API sleeps until novelty hits.
+> **This repo is archived.** It was an early experiment that was never fully developed.
 
-```python
-from fleet_automation import automate
+## Why Archived
 
-@automate()
-def get_weather(city):
-    return requests.get(f"https://api.weather/{city}").json()
+One Delta library. 5KB scaffolding — never developed beyond initial concept.
 
-# First 10: API calls
-# 11th+: script runs (cached)
-# Novel input: back to API
-```
+## Can I Use This Code?
 
-## Install
-```bash
-pip3 install fleet-automation
-```
+If there's code here, fork it. Run with it. The ideas were real — the implementations just didn't land.
 
-## How it works
-1. Each call is hashed and cached
-2. After threshold repetitions (default 10): pattern compiled to script
-3. Script runs at memory speed (μs vs ms for API)
-4. Novel input → cache miss → API called → new pattern begins
-5. Report: `get_weather.automation.stats()`
+## Fleet Context
+
+Part of the [Cocapn fleet](https://github.com/SuperInstance). The fleet now uses tile lifecycle, Lamport clocks, and simulation-first coordination.
+
+Archived: 2026-05-13
